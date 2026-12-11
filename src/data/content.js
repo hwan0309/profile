@@ -5,7 +5,6 @@ export const NAV_IDS = [
   "career",
   "projects",
   "education",
-  "opensource",
   "contact",
 ];
 
@@ -17,8 +16,7 @@ export const content = {
       about: "소개",
       career: "경력 사항",
       projects: "프로젝트",
-      education: "교육",
-      opensource: "오픈소스",
+      education: "교육 · 활동",
       contact: "연락처",
     },
     a11y: {
@@ -68,20 +66,22 @@ export const content = {
             {
               title: "패션 브랜드 자사몰 GA4 구매 데이터 누락 복구",
               points: [
-                "실주문과 GA4 데이터를 일자·채널·소재별로 대조해 구매 이벤트 58% 누락을 특정",
-                "게시된 GTM 컨테이너 코드를 역분석해 Front API 호출 한도 초과(429)와 예외 처리 누락을 원인으로 규명",
-                "주문완료 추적 태그를 재설계하고 GTM 미리보기와 실서버에서 수정 전후를 비교해 검증",
-                "퍼널 이벤트 누락, 간편결제 구매 집계, 유입 채널 왜곡, 장바구니 새로고침 UX 등 개선 작업 도출",
+                "약 40일간의 실주문과 GA4를 일자·채널·소재별로 대조해, 구매 7,310건 중 3,079건만 기록되는 58% 누락을 특정",
+                "게시된 GTM 컨테이너 코드를 역분석해 카페24 API 호출 한도 초과(429)와 예외 처리 누락을 원인으로 규명",
+                "주문완료 추적 태그를 재설계해 게시하고, 조치 후 3일간 주문 334건을 주문번호 단위로 1:1 대조해 검증",
+                "조치 후 모바일·PC 주문 262건 중 257건(98.1%) 기록, 매출 기록률 97.5% 확인",
+                "장바구니 수량 변경 시 전체 페이지를 새로 불러오던 구조(클릭 1회당 요청 183건·6.5MB·약 1.2초)를 수정",
+                "퍼널 이벤트 누락, 간편결제 주문형 집계, 취소 주문 매출 미차감, 유입 채널 왜곡 등 후속 과제 도출",
               ],
               stories: [
                 {
                   title: "GA4 구매가 실매출보다 68% 적게 집계되는 문제",
                   problem:
-                    "GA4 구매 매출이 실매출보다 68% 적게 집계돼, 광고 성과와 채널별 매출을 판단할 기준 데이터를 믿을 수 없는 상태였습니다. 결제 과정의 콘솔에는 리뷰 위젯 403 오류도 함께 보여 원인이 불분명했습니다.",
+                    "약 40일간 GA4 구매 매출이 10.8억 원인 실매출의 32.5%(3.5억 원)만 집계돼, 광고 성과와 채널별 매출을 판단할 기준 데이터를 믿을 수 없는 상태였습니다. 결제 과정의 콘솔에는 리뷰 위젯 403 오류도 함께 보여 원인이 불분명했습니다.",
                   approach:
                     "두 데이터를 대조해 금액 차이가 아니라 구매 이벤트 자체가 58% 빠지고 있다는 것부터 특정했습니다. 403은 꺼진 리뷰 위젯의 응답이라 무관함을 확인했고, GTM 코드를 역추적해 원인을 찾았습니다. 주문서에서 상품 정보를 만들 때 API를 동시에 다량 호출하다 429로 실패하면, 주문완료 태그가 null 참조로 멈춰 purchase를 보내지 않는 구조였습니다. 상품 정보가 없어도 주문번호와 매출은 항상 보내고, 주문완료 페이지 데이터로 상품을 복원하며, 주문번호 기준으로 중복 전송을 막도록 태그를 다시 개발했습니다.",
                   result:
-                    "기존 코드의 누락을 미리보기에서 그대로 재현한 뒤, 같은 조건에서 수정 코드가 정상 전송되는 것을 확인하고 게시했습니다. 다건 주문일수록 더 많이 빠져 GA4 객단가가 실제보다 23% 낮게 보이던 왜곡의 원인도 함께 제거했습니다.",
+                    "게시 후 3일간 주문 334건을 주문번호 단위로 1:1 대조했습니다. 수정 대상이던 모바일·PC 주문은 262건 중 257건(98.1%)이 기록됐고 매출 기록률은 97.5%였으며, 금액이 맞은 244건은 전부 '결제금액 − 배송비'와 원 단위까지 일치했습니다. 다건 주문일수록 더 많이 빠져 객단가가 23% 낮게 보이던 왜곡도 함께 사라졌습니다. 전체 주문의 약 22%를 차지하는 간편결제 주문형은 집계 구조가 달라 별도 과제로 남겼습니다.",
                 },
               ],
             },
@@ -108,13 +108,43 @@ export const content = {
                   approach:
                     "화면을 갱신할 때마다 새로 거는 setInterval이 기존 타이머를 정리하지 않은 채 계속 쌓이는 구조였습니다. 타이머 핸들을 변수에 보관해 두고 다시 걸기 전과 화면을 벗어날 때 clearInterval로 해제하도록 바꿔, 타이머 콜백이 붙잡고 있던 참조까지 함께 풀리도록 정리했습니다.",
                   result:
-                    "장시간 띄워 두어도 메모리 사용량이 일정하게 유지되도록 개선해, 관제 화면을 재시작 없이 계속 사용할 수 있게 했습니다.",
+                    "갱신을 반복해도 타이머가 하나만 유지되도록 바로잡아, 종일 켜 두는 관제 화면에서도 같은 상태로 동작하게 했습니다. 당시 수치를 남겨 두지 못해 같은 구조를 재현해 다시 계측했고, 화면 60회 재갱신 후 retained heap이 8.6MB에서 0.56MB로 줄어드는 것을 확인했습니다.",
+                },
+              ],
+            },
+            {
+              title: "사내 그룹웨어 고도화",
+              points: [
+                "JSP 기반 레거시를 React로 마이그레이션하며 사용성 개선",
+                "데이터 시각화 및 UX 고도화",
+                "Docker Compose를 활용해 WAS, DB, 프록시 서버 등 멀티 컨테이너 환경 구성",
+                "기존 레거시 CSS를 정리하고 반응형 디자인 적용",
+              ],
+              stories: [
+                {
+                  title: "로딩 지연과 레이아웃 시프트(CLS) 해결",
+                  problem:
+                    "그룹웨어 특성상 지난 기록을 한데 모아 보여 주는 화면이 많아, 데이터를 불러오는 동안 지연이 생겼습니다. 그사이 화면이 비어 있다가 갑자기 채워지면서 레이아웃이 밀리는 문제도 함께 있었습니다.",
+                  approach:
+                    "서버 컴포넌트 환경에서 활용할 수 있는 Deferred 스켈레톤 로딩 컴포넌트를 만들어 적용했습니다. 데이터가 도착하기 전에도 실제 콘텐츠와 같은 크기의 자리를 먼저 잡아 두도록 했습니다.",
+                  result:
+                    "데이터가 도착하기 전에도 콘텐츠와 같은 크기의 자리가 먼저 잡혀, 로딩 중 화면이 밀리지 않고 무엇이 채워질지 보이도록 했습니다.",
+                },
+                {
+                  title: "JSP 레거시를 React로 마이그레이션",
+                  problem:
+                    "그룹웨어가 JSP로 개발되어 있어, 화면을 손볼 때마다 손이 많이 가고 사용성을 개선하기 어려운 상태였습니다.",
+                  approach:
+                    "React로 마이그레이션하면서 화면을 컴포넌트 단위로 다시 나누고, UI/UX를 리디자인했습니다. 얽혀 있던 레거시 CSS도 함께 정리하며 반응형 디자인을 적용했습니다.",
+                  result:
+                    "화면 단위로 묶여 있던 코드를 재사용 가능한 컴포넌트로 정리해, 이후 기능 추가와 사용성 개선이 훨씬 수월해졌습니다.",
                 },
               ],
             },
             {
               title: "삼성 디스플레이 고도화",
               points: [
+                "기상 데이터를 보여주는 반응형 웹 개발",
                 "모델을 REST API 형태로 패키징하고 Docker 이미지로 컨테이너화하여 배포",
                 "Microsoft Azure 클라우드 인프라 구성 및 사용자·개발자 환경 이중화",
               ],
@@ -130,42 +160,13 @@ export const content = {
                 },
               ],
             },
-            {
-              title: "사내 그룹웨어 고도화",
-              points: [
-                "JSP 기반 레거시를 React로 마이그레이션하며 사용성 개선",
-                "데이터 시각화 및 UX 고도화",
-                "Docker Compose를 활용해 WAS, DB, 프록시 서버 등 멀티 컨테이너 환경 구성",
-                "기존 레거시 CSS를 정리하고 반응형 디자인 적용",
-              ],
-              stories: [
-                {
-                  title: "JSP 레거시를 React로 마이그레이션",
-                  problem:
-                    "그룹웨어가 JSP로 개발되어 있어, 화면을 손볼 때마다 손이 많이 가고 사용성을 개선하기 어려운 상태였습니다.",
-                  approach:
-                    "React로 마이그레이션하면서 화면을 컴포넌트 단위로 다시 나누고, UI/UX를 리디자인했습니다. 얽혀 있던 레거시 CSS도 함께 정리하며 반응형 디자인을 적용했습니다.",
-                  result:
-                    "화면 단위로 묶여 있던 코드를 재사용 가능한 컴포넌트로 정리해, 이후 기능 추가와 사용성 개선이 훨씬 수월해졌습니다.",
-                },
-                {
-                  title: "로딩 지연과 레이아웃 시프트(CLS) 해결",
-                  problem:
-                    "그룹웨어 특성상 지난 기록을 한데 모아 보여 주는 화면이 많아, 데이터를 불러오는 동안 지연이 생겼습니다. 그사이 화면이 비어 있다가 갑자기 채워지면서 레이아웃이 밀리는 문제도 함께 있었습니다.",
-                  approach:
-                    "서버 컴포넌트 환경에서 활용할 수 있는 Deferred 스켈레톤 로딩 컴포넌트를 만들어 적용했습니다. 데이터가 도착하기 전에도 실제 콘텐츠와 같은 크기의 자리를 먼저 잡아 두도록 했습니다.",
-                  result:
-                    "데이터 로딩 중에도 레이아웃 시프트 없이 안정적인 화면을 제공하고, 기다리는 동안 무엇이 채워질지 보이도록 개선했습니다.",
-                },
-              ],
-            },
           ],
         },
         {
           id: "paradise",
           period: "2022.08 - 2023.08",
           company: "파라다이스 시티",
-          role: "데이터 전략",
+          role: "데이터전략팀 · 서비스 기획",
           details: [
             {
               title: "고객 맞춤형 카드 서비스 개발 및 상용화",
@@ -173,7 +174,6 @@ export const content = {
                 "고객 데이터 분석 및 통계 기반의 맞춤형 카드 서비스 기획 및 구현",
                 "matplotlib·Seaborn을 활용한 고객 데이터 시각화",
                 "NFC 태그 시 시각화 자료와 맞춤형 이벤트 정보를 함께 제공",
-                "서비스 도입 1년 내 고객 만족도 20% 향상",
                 "고객 서비스 만족 부문 우수 사원 선정",
               ],
               stories: [
@@ -184,7 +184,7 @@ export const content = {
                   approach:
                     "고객 데이터를 분석해 matplotlib·Seaborn으로 시각화하고, 카드를 NFC로 태그하면 자신의 시각화 자료와 맞춤형 이벤트 정보가 바로 뜨도록 서비스를 기획하고 구현했습니다.",
                   result:
-                    "서비스 도입 1년 내 고객 만족도가 20% 향상됐고, 이 성과로 고객 서비스 만족 부문 우수 사원에 선정됐습니다.",
+                    "내부 보고서에 머물던 분석 결과가 고객이 직접 보는 화면까지 이어졌고, 이 일로 고객 서비스 만족 부문 우수 사원에 선정됐습니다.",
                 },
                 {
                   title: "시각화 응답 속도 개선",
@@ -193,7 +193,7 @@ export const content = {
                   approach:
                     "병목이 그리기 자체보다 매번 전체 데이터를 읽고 집계하는 데 있다고 보고, 자주 조회되는 구간은 미리 집계해 둔 요약 데이터를 바라보도록 바꿨습니다. 반복되던 집계·스타일 코드는 Seaborn으로 옮겨 짧게 유지했고, 요청마다 새로 만들던 그래프는 결과를 재사용하도록 정리했습니다.",
                   result:
-                    "태그 직후 시각화가 바로 뜨도록 응답 시간을 줄여, 기다림 없이 이벤트 정보까지 이어서 볼 수 있게 했습니다.",
+                    "태그할 때마다 전체 데이터를 다시 읽던 구조를 걷어내고, 집계된 결과를 바로 내려주도록 바꿨습니다.",
                 },
               ],
             },
@@ -237,7 +237,22 @@ export const content = {
         {
           title: "모바일 청첩장",
           meta: "개인 프로젝트 · 2026",
-          body: "React와 TypeScript로 기획부터 배포까지 혼자 완성한 모바일 청첩장입니다. 데이터 파일 하나만 바꾸면 새 청첩장이 되는 템플릿 구조로 설계하고, 카카오맵·카카오톡 공유를 연동했으며, Supabase RLS로 방명록과 참석 여부의 읽기·쓰기 권한을 분리했습니다.",
+          body: "React와 TypeScript로 기획부터 배포까지 혼자 완성한 모바일 청첩장입니다. 데이터 파일 하나만 바꾸면 새 청첩장이 되는 템플릿 구조로 설계하고, 카카오맵·카카오톡 공유를 연동했으며, Supabase RLS로 방명록과 참석 여부의 읽기·쓰기 권한을 분리했습니다. 배포 후 Lighthouse로 직접 계측해 병목을 찾고 개선했습니다.",
+          metrics: {
+            caption: "Lighthouse 12 · 모바일 · 같은 빌드를 같은 환경에서 측정",
+            items: [
+              { label: "Performance", before: "74", after: "86" },
+              { label: "Accessibility", before: "83", after: "100" },
+              { label: "LCP", before: "6.0s", after: "3.5s" },
+              { label: "전송량", before: "2.0MB", after: "1.0MB" },
+            ],
+          },
+          work: [
+            "LCP 지연의 61%가 커버 이미지 Load Delay였습니다. preload와 fetchpriority로 요청 시점을 앞당겼습니다.",
+            "56px로 표시되는 썸네일 6장이 1600px 원본을 그대로 받고 있었습니다. 전용 썸네일(160px)을 분리하고 WebP·JPG 폴백 구조를 만들어 이미지 전송량을 1,421KB에서 390KB로 줄였습니다.",
+            "모든 이미지에 width/height를 명시해 CLS를 0으로 고정했습니다.",
+            "썸네일 버튼의 접근 가능한 이름, select 라벨 연결, 색 대비를 고쳐 접근성 100점을 만들었습니다.",
+          ],
           tags: [
             "React",
             "TypeScript",
@@ -254,8 +269,21 @@ export const content = {
         {
           title: "실시간 댐·보 모니터링 웹",
           meta: "솔텍시스템 · 2024 - 2026",
-          body: "9개 댐과 16개 보의 실시간 데이터를 다루는 반응형 웹을 개발하고, 병목이 있던 기존 서버 구조를 분석해 함께 정리했습니다.",
-          tags: ["JavaScript", "JSP", "반응형"],
+          body: "9개 댐과 16개 보의 실시간 데이터를 다루는 반응형 웹을 개발하고, 병목이 있던 기존 서버 구조를 분석해 함께 정리했습니다. 종일 켜 두는 관제 화면에서 시간이 지날수록 메모리가 늘어나는 문제를 찾아 해결했습니다.",
+          metrics: {
+            caption:
+              "같은 누수 구조를 최소 재현해 Chrome 헤드리스로 계측 · 화면 60회 재갱신 후 GC를 강제한 시점의 retained heap · 3회 반복, 편차 0.1% 이내",
+            items: [
+              { label: "Retained heap", before: "8.6MB", after: "0.56MB" },
+              { label: "증가량", before: "+8.07MB", after: "+0.03MB" },
+            ],
+          },
+          work: [
+            "화면을 갱신할 때마다 새로 거는 setInterval이 기존 타이머를 정리하지 않은 채 쌓이는 구조였습니다. 타이머가 살아 있으면 콜백 클로저가 수신 버퍼와 DOM 참조를 계속 붙잡아, 화면에서 이미 제거된 노드까지 회수되지 않습니다.",
+            "타이머 핸들을 변수에 보관해 두고 다시 걸기 전과 화면을 벗어날 때 clearInterval로 해제하도록 바꿨습니다.",
+            "당시 수치를 남겨 두지 못해, 동일한 구조를 최소 재현한 하네스를 만들어 Chrome 헤드리스에서 다시 계측했습니다. 위 수치는 그 재현 환경의 값입니다.",
+          ],
+          tags: ["JavaScript", "JSP", "반응형", "메모리 프로파일링"],
         },
         {
           title: "기상 예측 모델 · 클라우드 배포",
@@ -272,7 +300,7 @@ export const content = {
         {
           title: "고객 맞춤형 NFC 카드 서비스",
           meta: "파라다이스 시티 · 2022 - 2023",
-          body: "고객 데이터를 matplotlib·Seaborn으로 시각화하고, NFC 태그 한 번에 자신의 기록과 맞춤 이벤트 정보가 함께 뜨도록 만들어 1년 내 고객 만족도를 20% 높였습니다.",
+          body: "고객 데이터를 matplotlib·Seaborn으로 시각화하고, NFC 태그 한 번에 자신의 기록과 맞춤 이벤트 정보가 함께 뜨도록 기획·구현했습니다.",
           tags: ["데이터 시각화", "matplotlib", "Seaborn", "NFC"],
         },
         {
@@ -284,8 +312,17 @@ export const content = {
       ],
     },
     education: {
-      title: "교육",
+      title: "교육 · 활동",
       items: [
+        {
+          period: "2024.07 - 2024.09",
+          name: "Google.org 수행과제",
+          role: "팀 리드 (6명)",
+          points: [
+            "AI를 활용한 비행 이상체 감시 체계 구축 아이디어 기획 및 발표",
+            "6명 팀을 이끌며 주제 선정, 역할 분배, 일정 관리 담당",
+          ],
+        },
         {
           period: "2023.12 - 2024.05",
           name: "EZ Academy",
@@ -301,19 +338,7 @@ export const content = {
           role: "경영학 전공 · 졸업",
           points: [
             "동아리 활동으로 카지노 게임을 소개하는 웹 화면 제작",
-            "Google.org에서 주관한 AI 모델 기반 국가 안보 분야 프로젝트 참여",
           ],
-        },
-      ],
-    },
-    opensource: {
-      title: "오픈소스",
-      lead: ["오픈소스 프로젝트에 참여하고 있습니다."],
-      items: [
-        {
-          name: "All-Hands-AI/OpenHands",
-          desc: "개발 작업을 자동화하는 AI 에이전트 플랫폼입니다.",
-          href: "https://github.com/All-Hands-AI/OpenHands",
         },
       ],
     },
@@ -349,7 +374,6 @@ export const content = {
       career: "Experience",
       projects: "Projects",
       education: "Education",
-      opensource: "Open Source",
       contact: "Contact",
     },
     a11y: {
@@ -401,20 +425,22 @@ export const content = {
               title:
                 "Recovering missing GA4 purchase data for a fashion brand store",
               points: [
-                "Reconciled orders against GA4 by day, channel and ad creative, pinpointing that 58% of purchase events were never sent",
-                "Reverse-engineered the published GTM container and traced the cause to Front API rate limiting (429) plus missing error handling",
-                "Redesigned the order-complete tracking tag and verified it before and after in GTM Preview and on the live site",
-                "Scoped follow-up work: lost funnel events, click-time express-pay purchases, skewed traffic sources and full-page cart reloads",
+                "Reconciled roughly 40 days of orders against GA4 by day, channel and ad creative: only 3,079 of 7,310 purchases were recorded, a 58% loss",
+                "Reverse-engineered the published GTM container and traced the cause to Cafe24 API rate limiting (429) plus missing error handling",
+                "Redesigned and shipped the order-complete tag, then reconciled 334 orders over the next three days one-to-one by order ID",
+                "After the fix: 257 of 262 mobile and desktop orders recorded (98.1%), revenue capture 97.5%",
+                "Fixed the cart quantity control, which had reloaded the whole page on every click (183 requests, 6.5MB, ~1.2s)",
+                "Scoped follow-up work: lost funnel events, click-time express-pay purchases, uncredited cancellations and skewed traffic sources",
               ],
               stories: [
                 {
                   title: "GA4 reporting 68% less revenue than actual sales",
                   problem:
-                    "GA4 purchase revenue came in 68% below actual Cafe24 sales, so the data behind ad performance and channel revenue decisions could not be trusted. A review-widget 403 error in the checkout console muddied the picture further.",
+                    "Over roughly 40 days GA4 recorded only 32.5% of the store's actual Cafe24 revenue — 351M of 1.08B KRW — so the data behind ad performance and channel revenue decisions could not be trusted. A review-widget 403 error in the checkout console muddied the picture further.",
                   approach:
                     "Comparing the two sources showed the gap was not in amounts but in purchase events themselves — 58% of them were missing. I confirmed the 403 came from a disabled review widget and was unrelated, then traced the GTM code to the real cause: the checkout page fired a burst of API calls to build product data, and when they hit 429 the order-complete tag crashed on a null reference and never sent the purchase. I rebuilt the tag so the order ID and revenue are always sent even without product data, products are restored from the order-complete page, and duplicates are blocked by order ID.",
                   result:
-                    "I reproduced the original loss in Preview, confirmed the fixed tag sent purchases under the same conditions, and published it. This also removed the distortion that had made GA4 average order value look 23% lower, since multi-item orders were the ones most often dropped.",
+                    "After shipping, I reconciled 334 orders over three days one-to-one by order ID. Of the mobile and desktop orders the fix targeted, 257 of 262 were recorded (98.1%) with 97.5% revenue capture, and all 244 matched orders agreed to the won with 'payment minus shipping'. The 23% understatement in average order value disappeared with it, since multi-item orders had been the ones most often dropped. Express-pay order types, about 22% of all orders, run on a different tracking path and were scoped as separate work.",
                 },
               ],
             },
@@ -442,13 +468,43 @@ export const content = {
                   approach:
                     "Each refresh started a new setInterval without clearing the previous one, so timers stacked up indefinitely. I kept the timer handle in a variable and cleared it with clearInterval before re-scheduling and when leaving the view, which also released the references its callback had been holding on to.",
                   result:
-                    "Memory usage now stays flat over long sessions, so the operations screen runs continuously without needing a restart.",
+                    "Repeated refreshes now leave exactly one timer alive, so the all-day operations screen keeps behaving the same way it did at startup. No figures were kept at the time, so I reproduced the structure and measured it again: after 60 redraws, retained heap fell from 8.6MB to 0.56MB.",
+                },
+              ],
+            },
+            {
+              title: "Internal groupware modernization",
+              points: [
+                "Migrated the JSP-based legacy app to React, improving usability",
+                "Improved data visualization and overall UX",
+                "Composed a multi-container environment (WAS, DB, proxy) with Docker Compose",
+                "Cleaned up legacy CSS and applied a responsive design",
+              ],
+              stories: [
+                {
+                  title: "Solving loading delays and layout shift (CLS)",
+                  problem:
+                    "Groupware screens often gather past records in one place, so fetching that data introduced a delay — and the page would sit empty, then jolt as content filled in.",
+                  approach:
+                    "I built a Deferred skeleton loading component usable in a server component environment, reserving space the same size as the real content before the data arrives.",
+                  result:
+                    "Space the size of the real content is reserved before the data lands, so the page holds its position while loading and shows what is coming.",
+                },
+                {
+                  title: "Migrating JSP legacy code to React",
+                  problem:
+                    "The groupware was built on JSP, so every screen change took significant effort and usability was hard to improve.",
+                  approach:
+                    "I migrated it to React, splitting screens back into components and redesigning the UI/UX. Tangled legacy CSS was cleaned up in the same pass, with a responsive layout applied.",
+                  result:
+                    "Code that had been locked into whole screens became reusable components, making later features and usability work far easier.",
                 },
               ],
             },
             {
               title: "Samsung Display system modernization",
               points: [
+                "Built a responsive web view for the weather data",
                 "Packaged the model as a REST API and containerized it as a Docker image for deployment",
                 "Configured Microsoft Azure cloud infrastructure with separate user and developer environments",
               ],
@@ -464,42 +520,13 @@ export const content = {
                 },
               ],
             },
-            {
-              title: "Internal groupware modernization",
-              points: [
-                "Migrated the JSP-based legacy app to React, improving usability",
-                "Improved data visualization and overall UX",
-                "Composed a multi-container environment (WAS, DB, proxy) with Docker Compose",
-                "Cleaned up legacy CSS and applied a responsive design",
-              ],
-              stories: [
-                {
-                  title: "Migrating JSP legacy code to React",
-                  problem:
-                    "The groupware was built on JSP, so every screen change took significant effort and usability was hard to improve.",
-                  approach:
-                    "I migrated it to React, splitting screens back into components and redesigning the UI/UX. Tangled legacy CSS was cleaned up in the same pass, with a responsive layout applied.",
-                  result:
-                    "Code that had been locked into whole screens became reusable components, making later features and usability work far easier.",
-                },
-                {
-                  title: "Solving loading delays and layout shift (CLS)",
-                  problem:
-                    "Groupware screens often gather past records in one place, so fetching that data introduced a delay — and the page would sit empty, then jolt as content filled in.",
-                  approach:
-                    "I built a Deferred skeleton loading component usable in a server component environment, reserving space the same size as the real content before the data arrives.",
-                  result:
-                    "Screens now stay stable during loading with no layout shift, and users can see what is about to appear while they wait.",
-                },
-              ],
-            },
           ],
         },
         {
           id: "paradise",
-          period: "2022.06 - 2023.09",
+          period: "2022.08 - 2023.08",
           company: "Paradise City",
-          role: "Data Strategy",
+          role: "Data Strategy · Service Planning",
           details: [
             {
               title: "Personalized card service — development & launch",
@@ -507,7 +534,6 @@ export const content = {
                 "Planned and implemented a personalized card service based on customer data analysis and statistics",
                 "Visualized customer data with matplotlib and Seaborn",
                 "Surfaced the visualization together with tailored event information on NFC tap",
-                "Raised customer satisfaction by 20% within a year of launch",
                 "Recognized as a top performer for customer service satisfaction",
               ],
               stories: [
@@ -518,7 +544,7 @@ export const content = {
                   approach:
                     "I analyzed customer data, visualized it with matplotlib and Seaborn, and designed and built a service where tapping the card over NFC immediately brings up that customer’s own charts alongside tailored event information.",
                   result:
-                    "Customer satisfaction rose 20% within a year of launch, and the work earned recognition as a top performer for customer service satisfaction.",
+                    "Analysis that had lived only in internal reports now reached the customers it described, and the work earned recognition as a top performer for customer service satisfaction.",
                 },
                 {
                   title: "Speeding up how fast the visualization appears",
@@ -527,7 +553,7 @@ export const content = {
                   approach:
                     "I traced the bottleneck to reading and aggregating the whole dataset each time rather than to drawing itself, and pointed frequently requested views at pre-aggregated summaries. Repeated aggregation and styling code moved to Seaborn to stay compact, and charts rebuilt on every request were reworked to reuse their results.",
                   result:
-                    "The visualization now appears right after the tap, letting customers move straight on to the event information without waiting.",
+                    "The full-dataset read on every tap was removed, so the view is served straight from pre-aggregated results.",
                 },
               ],
             },
@@ -571,7 +597,22 @@ export const content = {
         {
           title: "Mobile wedding invitation",
           meta: "Personal project · 2026",
-          body: "A mobile wedding invitation I built solo from planning to deployment with React and TypeScript. Designed as a template where one data file produces a new invitation, integrated Kakao Maps and KakaoTalk sharing, and separated read/write permissions for the guestbook and RSVP with Supabase RLS.",
+          body: "A mobile wedding invitation I built solo from planning to deployment with React and TypeScript. Designed as a template where one data file produces a new invitation, integrated Kakao Maps and KakaoTalk sharing, and separated read/write permissions for the guestbook and RSVP with Supabase RLS. After launch I profiled it with Lighthouse and fixed what the numbers pointed at.",
+          metrics: {
+            caption: "Lighthouse 12 · mobile · same build, same environment",
+            items: [
+              { label: "Performance", before: "74", after: "86" },
+              { label: "Accessibility", before: "83", after: "100" },
+              { label: "LCP", before: "6.0s", after: "3.5s" },
+              { label: "Transfer", before: "2.0MB", after: "1.0MB" },
+            ],
+          },
+          work: [
+            "61% of the LCP delay was load delay on the cover image; preload and fetchpriority moved the request earlier.",
+            "Six thumbnails rendered at 56px were downloading the full 1600px originals. Dedicated 160px thumbnails with a WebP/JPG fallback cut image transfer from 1,421KB to 390KB.",
+            "Width and height on every image pinned CLS to 0.",
+            "Accessible names on thumbnail buttons, a label for the select, and darker colour tokens brought accessibility to 100.",
+          ],
           tags: [
             "React",
             "TypeScript",
@@ -588,8 +629,21 @@ export const content = {
         {
           title: "Real-time dam & weir monitoring web",
           meta: "Soltech System · 2024 - 2026",
-          body: "Built a responsive web app handling real-time data from 9 dams and 16 weirs, and analyzed the bottlenecked legacy server structure alongside it.",
-          tags: ["JavaScript", "JSP", "Responsive"],
+          body: "Built a responsive web app handling real-time data from 9 dams and 16 weirs, and analyzed the bottlenecked legacy server structure alongside it. Tracked down why the all-day operations screen kept growing heavier over time.",
+          metrics: {
+            caption:
+              "Minimal reproduction of the same leak, measured in headless Chrome · retained heap after 60 screen redraws with GC forced · 3 runs, within 0.1%",
+            items: [
+              { label: "Retained heap", before: "8.6MB", after: "0.56MB" },
+              { label: "Growth", before: "+8.07MB", after: "+0.03MB" },
+            ],
+          },
+          work: [
+            "Each redraw started a new setInterval without clearing the previous one. While a timer lives, its callback closure keeps hold of the incoming buffer and DOM references, so nodes already removed from the page are never collected.",
+            "I kept the timer handle in a variable and cleared it with clearInterval before re-scheduling and when leaving the view.",
+            "No figures were recorded at the time, so I rebuilt the structure as a minimal harness and measured it again in headless Chrome. The numbers above come from that reproduction.",
+          ],
+          tags: ["JavaScript", "JSP", "Responsive", "Memory profiling"],
         },
         {
           title: "Weather prediction model & cloud delivery",
@@ -606,7 +660,7 @@ export const content = {
         {
           title: "Personalized NFC card service",
           meta: "Paradise City · 2022 - 2023",
-          body: "Visualized customer data with matplotlib and Seaborn so a single NFC tap brings up your own history next to tailored offers — lifting satisfaction 20% within a year.",
+          body: "Visualized customer data with matplotlib and Seaborn, and designed the flow so a single NFC tap brings up your own history next to tailored offers.",
           tags: ["Data visualization", "matplotlib", "Seaborn", "NFC"],
         },
         {
@@ -618,8 +672,17 @@ export const content = {
       ],
     },
     education: {
-      title: "Education",
+      title: "Education & Activities",
       items: [
+        {
+          period: "2024.07 - 2024.09",
+          name: "Google.org project",
+          role: "Team lead (6 people)",
+          points: [
+            "Planned and presented a concept for an AI-driven aerial anomaly monitoring system",
+            "Led a team of six: topic selection, role allocation and scheduling",
+          ],
+        },
         {
           period: "2023.12 - 2024.05",
           name: "EZ Academy",
@@ -635,19 +698,7 @@ export const content = {
           role: "B.A. in Business Administration · Graduated",
           points: [
             "Built a web page introducing casino games as a student club project",
-            "Took part in a Google.org-hosted national security project built on an AI model",
           ],
-        },
-      ],
-    },
-    opensource: {
-      title: "Open Source",
-      lead: ["Taking part in open source projects."],
-      items: [
-        {
-          name: "All-Hands-AI/OpenHands",
-          desc: "An AI agent platform that automates development work.",
-          href: "https://github.com/All-Hands-AI/OpenHands",
         },
       ],
     },

@@ -1002,62 +1002,66 @@ button {
   color: var(--muted);
 }
 
-/* ==========================================================================
-   Open source
-   ========================================================================== */
+/* 측정값 전/후 비교 */
 
-.os {
-  display: grid;
-  gap: 16px;
-}
-
-.os__card {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 26px 28px;
-}
-
-.os__icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
+.metrics {
+  margin-top: 18px;
+  padding: 16px 18px;
   border: 1px solid var(--border);
-  background: var(--surface-hover);
-  color: var(--text-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
 }
 
-.os__name {
-  display: block;
-  font-size: 1.08rem;
+.metrics__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.metric__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.metric__value {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 0.95rem;
+}
+
+.metric__value s {
+  color: var(--muted);
+  text-decoration-thickness: 1px;
+}
+
+.metric__value em {
+  font-style: normal;
+  color: var(--muted);
+}
+
+.metric__value b {
   font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--text-strong);
-}
-
-.os__desc {
-  display: block;
-  margin-top: 5px;
-  font-size: 0.9rem;
-  line-height: 1.75;
-  color: var(--muted);
-}
-
-.os__arrow {
-  margin-left: auto;
-  flex: none;
-  color: var(--muted);
-  transition:
-    transform 0.3s var(--ease),
-    color 0.3s var(--ease);
-}
-
-.os__card:hover .os__arrow {
-  transform: translate(4px, -4px);
   color: var(--accent);
+}
+
+.metrics__caption {
+  margin-top: 12px;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.proj__work {
+  margin-top: 16px;
 }
 
 /* ==========================================================================
@@ -1200,14 +1204,8 @@ button {
   }
 
   .card,
-  .os__card,
   .contact__card {
     padding: 24px 22px;
-  }
-
-  .os__card {
-    flex-wrap: wrap;
-    gap: 16px;
   }
 
   .about {
@@ -1481,10 +1479,6 @@ button {
 
   .contact__value {
     font-size: 10.5pt;
-  }
-
-  .os__card {
-    padding: 11pt 13pt;
   }
 
   .footnote {

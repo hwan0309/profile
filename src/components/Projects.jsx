@@ -15,6 +15,30 @@ export default function Projects() {
             <p className="proj__meta">{item.meta}</p>
             <h3 className="proj__title">{item.title}</h3>
             <p className="proj__body">{item.body}</p>
+            {item.metrics && (
+              <div className="metrics">
+                <ul className="metrics__row">
+                  {item.metrics.items.map((m) => (
+                    <li key={m.label} className="metric">
+                      <span className="metric__label">{m.label}</span>
+                      <span className="metric__value">
+                        <s>{m.before}</s>
+                        <em aria-hidden="true">→</em>
+                        <b>{m.after}</b>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="metrics__caption">{item.metrics.caption}</p>
+              </div>
+            )}
+            {item.work && (
+              <ul className="detail__list proj__work">
+                {item.work.map((w) => (
+                  <li key={w.slice(0, 20)}>{w}</li>
+                ))}
+              </ul>
+            )}
             <ul className="tags">
               {item.tags.map((tag) => (
                 <li key={tag} className="tag">

@@ -5,7 +5,6 @@ import Contact from './components/Contact.jsx';
 import Education from './components/Education.jsx';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
-import OpenSource from './components/OpenSource.jsx';
 import Projects from './components/Projects.jsx';
 import { useSite } from './context/SiteContext.jsx';
 
@@ -26,7 +25,6 @@ export default function App() {
         <Career />
         <Projects />
         <Education />
-        <OpenSource />
         <Contact />
       </main>
 
