@@ -1,12 +1,6 @@
 // 사이트의 모든 문구를 한 곳에서 관리합니다. (ko / en)
 
-export const NAV_IDS = [
-  "about",
-  "career",
-  "projects",
-  "education",
-  "contact",
-];
+export const NAV_IDS = ["about", "career", "projects", "education", "contact"];
 
 export const content = {
   ko: {
@@ -116,7 +110,6 @@ export const content = {
               title: "사내 그룹웨어 고도화",
               points: [
                 "JSP 기반 레거시를 React로 마이그레이션하며 사용성 개선",
-                "데이터 시각화 및 UX 고도화",
                 "Docker Compose를 활용해 WAS, DB, 프록시 서버 등 멀티 컨테이너 환경 구성",
                 "기존 레거시 CSS를 정리하고 반응형 디자인 적용",
               ],
@@ -336,9 +329,7 @@ export const content = {
           period: "2020.03 - 2022.02",
           name: "백석대학교",
           role: "경영학 전공 · 졸업",
-          points: [
-            "동아리 활동으로 카지노 게임을 소개하는 웹 화면 제작",
-          ],
+          points: ["동아리 활동으로 카지노 게임을 소개하는 웹 화면 제작"],
         },
       ],
     },
@@ -476,7 +467,6 @@ export const content = {
               title: "Internal groupware modernization",
               points: [
                 "Migrated the JSP-based legacy app to React, improving usability",
-                "Improved data visualization and overall UX",
                 "Composed a multi-container environment (WAS, DB, proxy) with Docker Compose",
                 "Cleaned up legacy CSS and applied a responsive design",
               ],

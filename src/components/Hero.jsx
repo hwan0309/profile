@@ -31,6 +31,11 @@ export default function Hero() {
           </Reveal>
         )}
 
+        {/* 인쇄물에서만 보이는 링크 — PDF 가 단독으로 전달될 때 원본을 가리킵니다 */}
+        <a className="print-link" href="https://hwan0309.github.io/profile/">
+          hwan0309.github.io/profile
+        </a>
+
         <Reveal className="hero__cta" delay={160}>
           <a className="btn btn--primary" href="#career">
             {hero.cta.primary}
