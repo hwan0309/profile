@@ -1479,15 +1479,21 @@ button {
     padding: 2pt 6pt;
   }
 
-  /* 연락처 */
+  /* 연락처 — 마지막 장이 쪼개지지 않도록 통째로 유지 */
+  .contact {
+    break-inside: avoid;
+  }
+
   .contact__list {
     justify-content: flex-start;
     gap: 10pt;
+    break-inside: avoid;
   }
 
   .contact__card {
     min-width: 0;
     padding: 9pt 12pt;
+    break-inside: avoid;
   }
 
   .contact__value {

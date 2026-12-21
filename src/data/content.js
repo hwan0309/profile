@@ -55,7 +55,7 @@ export const content = {
           id: "freelance-analytics",
           period: "2026.06 -",
           company: "프리랜서",
-          role: "프론트엔드 개발 · GA4/GTM 트래킹 개선",
+          role: "프론트엔드 개발 · 자사몰 개선",
           details: [
             {
               title: "패션 브랜드 자사몰 GA4 구매 데이터 누락 복구",
@@ -88,49 +88,61 @@ export const content = {
           role: "프론트엔드 개발",
           details: [
             {
-              title: "수자원공사 고도화 및 웹 개발",
+              title: "사내 그룹웨어 JSP → React 마이그레이션",
               points: [
+                "약 60명이 매일 사용하는 사내 그룹웨어의 JSP 레거시 화면을 React 컴포넌트 단위로 재구성하고 UI/UX를 다시 설계",
+                "서버 데이터 호출을 React Query로 통일해 캐시와 재요청 조건을 쿼리 정의에서 관리",
+                "Deferred 스켈레톤 로딩을 공통 컴포넌트로 분리해 여러 화면에 동일하게 적용",
+                "기존 레거시 CSS를 정리하고 반응형 디자인 적용, 데이터 시각화 고도화",
+                "Docker Compose를 활용해 WAS, DB, 프록시 서버 등 멀티 컨테이너 환경 구성",
+              ],
+              stories: [
+                {
+                  title: "JSP 레거시를 React로 마이그레이션",
+                  problem:
+                    "그룹웨어가 JSP로 개발되어 있어, 화면을 손볼 때마다 손이 많이 가고 사용성을 개선하기 어려운 상태였습니다. 약 60명이 매일 쓰는 사내 도구라 손대기 어려운 채로 쌓여 있었습니다.",
+                  approach:
+                    "React로 마이그레이션하면서 화면을 컴포넌트 단위로 다시 나누고, UI/UX를 리디자인했습니다. 얽혀 있던 레거시 CSS도 함께 정리하며 반응형 디자인을 적용했습니다.",
+                  result:
+                    "화면 단위로 묶여 있던 코드를 재사용 가능한 컴포넌트로 정리해, 이후 기능 추가와 사용성 개선이 훨씬 수월해졌습니다.",
+                },
+                {
+                  title: "화면마다 제각각이던 서버 데이터 호출을 React Query로 통일",
+                  problem:
+                    "화면마다 호출·로딩·에러 처리를 각자 방식대로 짜 두어, 같은 데이터를 쓰는 화면들이 따로 요청하고 로딩 상태도 화면 코드마다 다르게 관리되고 있었습니다.",
+                  approach:
+                    "서버 데이터 호출을 React Query로 모았습니다. 캐시와 재요청 조건을 화면 코드가 아니라 쿼리 정의에서 관리하도록 바꾸고, 로딩과 에러 처리도 쿼리 단위로 통일했습니다.",
+                  result:
+                    "같은 데이터를 쓰는 화면들이 캐시를 공유하게 됐고, 새 화면을 붙일 때 호출 로직을 다시 쓰지 않아도 되도록 정리됐습니다.",
+                },
+                {
+                  title: "데이터가 늦게 올 때 빈 화면이 길게 남던 문제",
+                  problem:
+                    "그룹웨어 특성상 지난 기록을 한데 모아 보여 주는 화면이 많아, 데이터가 늦게 도착하면 빈 화면이 길게 남았습니다.",
+                  approach:
+                    "Deferred 스켈레톤 로딩 컴포넌트를 만들어 실제 콘텐츠와 같은 크기의 자리가 먼저 잡히도록 했습니다. 공통 컴포넌트로 분리해 다른 화면에서도 같은 방식으로 쓰도록 했습니다.",
+                  result:
+                    "데이터가 도착하기 전에도 화면 구조가 먼저 자리를 잡아, 무엇이 채워질지 보이도록 했습니다. 공통 컴포넌트라 새 화면에도 같은 로딩 방식을 바로 적용할 수 있게 됐습니다.",
+                },
+              ],
+            },
+            {
+              title: "한국수자원공사 댐·보 실시간 모니터링 웹 고도화",
+              points: [
+                "9개 댐과 16개 보의 계측 데이터를 초 단위로 갱신하는 반응형 관제 웹 개발, 시계열 차트는 Apache ECharts로 구현",
+                "종일 켜 두는 관제 화면에서 setInterval 누수를 찾아 타이머 해제 구조를 정리",
                 "기존 서버 구조를 분석하여 성능 병목 구간 및 불안정 요소 식별",
                 "코드 리팩토링 및 모듈화로 유지보수 용이성 및 코드 가독성 향상",
-                "9개 댐, 16개 보 실시간 데이터 반응형 웹 개발",
               ],
               stories: [
                 {
                   title: "실시간 모니터링 화면의 메모리 누수 해결",
                   problem:
-                    "9개 댐의 계측값을 실시간으로 전송받아 그리는 화면에서 메모리 누수가 발생했습니다. 관제 화면 특성상 하루 종일 켜 두는 화면이라, 시간이 지날수록 브라우저가 무거워지는 문제로 이어졌습니다.",
+                    "9개 댐의 계측값을 초 단위로 전송받아 그리는 화면에서 메모리 누수가 발생했습니다. 관제 화면 특성상 하루 종일 켜 두는 화면이라, 시간이 지날수록 브라우저가 무거워지는 문제로 이어졌습니다.",
                   approach:
                     "화면을 갱신할 때마다 새로 거는 setInterval이 기존 타이머를 정리하지 않은 채 계속 쌓이는 구조였습니다. 타이머 핸들을 변수에 보관해 두고 다시 걸기 전과 화면을 벗어날 때 clearInterval로 해제하도록 바꿔, 타이머 콜백이 붙잡고 있던 참조까지 함께 풀리도록 정리했습니다.",
                   result:
                     "갱신을 반복해도 타이머가 하나만 유지되도록 바로잡아, 종일 켜 두는 관제 화면에서도 같은 상태로 동작하게 했습니다. 당시 수치를 남겨 두지 못해 같은 구조를 재현해 다시 계측했고, 화면 60회 재갱신 후 retained heap이 8.6MB에서 0.56MB로 줄어드는 것을 확인했습니다.",
-                },
-              ],
-            },
-            {
-              title: "사내 그룹웨어 고도화",
-              points: [
-                "JSP 기반 레거시를 React로 마이그레이션하며 사용성 개선",
-                "Docker Compose를 활용해 WAS, DB, 프록시 서버 등 멀티 컨테이너 환경 구성",
-                "기존 레거시 CSS를 정리하고 반응형 디자인 적용",
-              ],
-              stories: [
-                {
-                  title: "로딩 지연과 레이아웃 시프트(CLS) 해결",
-                  problem:
-                    "그룹웨어 특성상 지난 기록을 한데 모아 보여 주는 화면이 많아, 데이터를 불러오는 동안 지연이 생겼습니다. 그사이 화면이 비어 있다가 갑자기 채워지면서 레이아웃이 밀리는 문제도 함께 있었습니다.",
-                  approach:
-                    "서버 컴포넌트 환경에서 활용할 수 있는 Deferred 스켈레톤 로딩 컴포넌트를 만들어 적용했습니다. 데이터가 도착하기 전에도 실제 콘텐츠와 같은 크기의 자리를 먼저 잡아 두도록 했습니다.",
-                  result:
-                    "데이터가 도착하기 전에도 콘텐츠와 같은 크기의 자리가 먼저 잡혀, 로딩 중 화면이 밀리지 않고 무엇이 채워질지 보이도록 했습니다.",
-                },
-                {
-                  title: "JSP 레거시를 React로 마이그레이션",
-                  problem:
-                    "그룹웨어가 JSP로 개발되어 있어, 화면을 손볼 때마다 손이 많이 가고 사용성을 개선하기 어려운 상태였습니다.",
-                  approach:
-                    "React로 마이그레이션하면서 화면을 컴포넌트 단위로 다시 나누고, UI/UX를 리디자인했습니다. 얽혀 있던 레거시 CSS도 함께 정리하며 반응형 디자인을 적용했습니다.",
-                  result:
-                    "화면 단위로 묶여 있던 코드를 재사용 가능한 컴포넌트로 정리해, 이후 기능 추가와 사용성 개선이 훨씬 수월해졌습니다.",
                 },
               ],
             },
@@ -260,6 +272,18 @@ export const content = {
           },
         },
         {
+          title: "사내 그룹웨어 JSP → React 마이그레이션",
+          meta: "솔텍시스템 · 2024 - 2026",
+          body: "약 60명이 매일 쓰는 사내 그룹웨어의 JSP 레거시 화면을 React 컴포넌트 단위로 재구성했습니다. 화면마다 제각각이던 서버 데이터 호출을 React Query로 통일하고, Deferred 스켈레톤 로딩을 공통 컴포넌트로 분리해 데이터가 도착하기 전에도 화면 구조가 먼저 자리를 잡도록 했습니다.",
+          work: [
+            "화면 단위로 묶여 있던 JSP 코드를 재사용 가능한 React 컴포넌트로 나누고 UI/UX를 다시 설계했습니다.",
+            "호출·로딩·에러 처리를 쿼리 단위로 모아, 캐시와 재요청 조건을 화면 코드가 아니라 쿼리 정의에서 관리하도록 바꿨습니다. 같은 데이터를 쓰는 화면들이 캐시를 공유하게 됐습니다.",
+            "Deferred 스켈레톤 로딩을 공통 컴포넌트로 분리해, 지난 기록을 모아 보여 주는 화면들에 같은 방식으로 적용했습니다.",
+            "얽혀 있던 레거시 CSS를 정리하고 반응형 디자인을 적용했으며, Docker Compose로 WAS·DB·프록시 멀티 컨테이너 환경을 구성했습니다.",
+          ],
+          tags: ["React", "React Query", "레거시 마이그레이션", "Docker Compose"],
+        },
+        {
           title: "실시간 댐·보 모니터링 웹",
           meta: "솔텍시스템 · 2024 - 2026",
           body: "9개 댐과 16개 보의 실시간 데이터를 다루는 반응형 웹을 개발하고, 병목이 있던 기존 서버 구조를 분석해 함께 정리했습니다. 종일 켜 두는 관제 화면에서 시간이 지날수록 메모리가 늘어나는 문제를 찾아 해결했습니다.",
@@ -282,13 +306,7 @@ export const content = {
           title: "기상 예측 모델 · 클라우드 배포",
           meta: "삼성 디스플레이 · 솔텍시스템",
           body: "기상 데이터를 수집하는 모델을 REST API로 패키징하고, Docker 이미지로 실행 환경을 고정한 뒤 Azure에 사용자·개발자 환경을 이중으로 구성해 배포했습니다.",
-          tags: ["Python", "TensorFlow", "TypeScript", "Docker", "Azure"],
-        },
-        {
-          title: "사내 그룹웨어 JSP → React 마이그레이션",
-          meta: "솔텍시스템",
-          body: "JSP 레거시를 React로 옮기며 컴포넌트 단위로 재구성하고, Deferred 스켈레톤 로딩을 적용해 데이터 로딩 중에도 레이아웃 시프트 없는 화면을 만들었습니다.",
-          tags: ["React", "레거시 마이그레이션", "CLS", "Docker Compose"],
+          tags: ["TypeScript", "REST API", "Docker", "Azure"],
         },
         {
           title: "고객 맞춤형 NFC 카드 서비스",
@@ -410,7 +428,7 @@ export const content = {
           id: "freelance-analytics",
           period: "2026.06",
           company: "Freelance",
-          role: "Frontend Developer · GA4/GTM Tracking",
+          role: "Frontend Developer · Storefront Improvements",
           details: [
             {
               title:
@@ -444,50 +462,62 @@ export const content = {
           role: "Frontend Developer",
           details: [
             {
-              title: "K-water system modernization & web development",
+              title: "Groupware: JSP to React migration",
               points: [
+                "Rebuilt the JSP legacy screens of an internal groupware used daily by ~60 people into React components, with a redesigned UI/UX",
+                "Unified server data fetching on React Query, moving cache and refetch rules into query definitions",
+                "Extracted Deferred skeleton loading into a shared component reused across screens",
+                "Cleaned up legacy CSS, applied a responsive design, and improved the data visualizations",
+                "Composed a multi-container environment (WAS, DB, proxy) with Docker Compose",
+              ],
+              stories: [
+                {
+                  title: "Migrating JSP legacy code to React",
+                  problem:
+                    "The groupware was built on JSP, so every screen change took significant effort and usability was hard to improve \u2014 and about 60 people depended on it every day.",
+                  approach:
+                    "I migrated it to React, splitting screens back into components and redesigning the UI/UX. Tangled legacy CSS was cleaned up in the same pass, with a responsive layout applied.",
+                  result:
+                    "Code that had been locked into whole screens became reusable components, making later features and usability work far easier.",
+                },
+                {
+                  title: "Unifying scattered server calls on React Query",
+                  problem:
+                    "Each screen wrote its own fetching, loading and error handling, so screens using the same data requested it separately and tracked loading state in their own way.",
+                  approach:
+                    "I moved server data fetching onto React Query, putting cache and refetch rules in the query definition rather than in screen code, and unified loading and error handling per query.",
+                  result:
+                    "Screens that use the same data now share a cache, and adding a new screen no longer means rewriting its fetching logic.",
+                },
+                {
+                  title: "Long empty screens when data arrived late",
+                  problem:
+                    "Groupware screens often gather past records in one place, so when that data was slow to arrive the page sat empty for a long stretch.",
+                  approach:
+                    "I built a Deferred skeleton loading component that reserves space the same size as the real content, and extracted it as a shared component so other screens could use the same approach.",
+                  result:
+                    "The structure of the page is in place before the data lands, showing what is coming. Because it is shared, new screens get the same loading behavior immediately.",
+                },
+              ],
+            },
+            {
+              title: "K-water dam & weir real-time monitoring web",
+              points: [
+                "Built a responsive operations web app refreshing readings from 9 dams and 16 weirs every few seconds, with time-series charts in Apache ECharts",
+                "Found and fixed a setInterval leak on an operations screen left open all day",
                 "Analyzed the existing server architecture to identify performance bottlenecks and unstable components",
                 "Improved maintainability and readability through refactoring and modularization",
-                "Built a responsive web app for real-time data from 9 dams and 16 weirs",
               ],
               stories: [
                 {
                   title:
                     "Fixing a memory leak in the real-time monitoring view",
                   problem:
-                    "The view that streams live readings from 9 dams leaked memory. Because it is an operations screen left open all day, the browser grew heavier the longer it ran.",
+                    "The view that streams readings from 9 dams every few seconds leaked memory. Because it is an operations screen left open all day, the browser grew heavier the longer it ran.",
                   approach:
                     "Each refresh started a new setInterval without clearing the previous one, so timers stacked up indefinitely. I kept the timer handle in a variable and cleared it with clearInterval before re-scheduling and when leaving the view, which also released the references its callback had been holding on to.",
                   result:
                     "Repeated refreshes now leave exactly one timer alive, so the all-day operations screen keeps behaving the same way it did at startup. No figures were kept at the time, so I reproduced the structure and measured it again: after 60 redraws, retained heap fell from 8.6MB to 0.56MB.",
-                },
-              ],
-            },
-            {
-              title: "Internal groupware modernization",
-              points: [
-                "Migrated the JSP-based legacy app to React, improving usability",
-                "Composed a multi-container environment (WAS, DB, proxy) with Docker Compose",
-                "Cleaned up legacy CSS and applied a responsive design",
-              ],
-              stories: [
-                {
-                  title: "Solving loading delays and layout shift (CLS)",
-                  problem:
-                    "Groupware screens often gather past records in one place, so fetching that data introduced a delay — and the page would sit empty, then jolt as content filled in.",
-                  approach:
-                    "I built a Deferred skeleton loading component usable in a server component environment, reserving space the same size as the real content before the data arrives.",
-                  result:
-                    "Space the size of the real content is reserved before the data lands, so the page holds its position while loading and shows what is coming.",
-                },
-                {
-                  title: "Migrating JSP legacy code to React",
-                  problem:
-                    "The groupware was built on JSP, so every screen change took significant effort and usability was hard to improve.",
-                  approach:
-                    "I migrated it to React, splitting screens back into components and redesigning the UI/UX. Tangled legacy CSS was cleaned up in the same pass, with a responsive layout applied.",
-                  result:
-                    "Code that had been locked into whole screens became reusable components, making later features and usability work far easier.",
                 },
               ],
             },
@@ -617,6 +647,18 @@ export const content = {
           },
         },
         {
+          title: "Groupware: JSP to React migration",
+          meta: "Soltech System · 2024 - 2026",
+          body: "Rebuilt the JSP legacy screens of an internal groupware used daily by about 60 people into React components. I unified scattered server data fetching on React Query and extracted Deferred skeleton loading into a shared component, so the structure of a page is in place before its data arrives.",
+          work: [
+            "Split JSP code that had been locked into whole screens into reusable React components, with a redesigned UI/UX.",
+            "Gathered fetching, loading and error handling per query, moving cache and refetch rules out of screen code and into query definitions. Screens using the same data now share a cache.",
+            "Extracted Deferred skeleton loading into a shared component and applied it across the screens that gather past records.",
+            "Cleaned up tangled legacy CSS, applied a responsive design, and composed a WAS/DB/proxy multi-container environment with Docker Compose.",
+          ],
+          tags: ["React", "React Query", "Legacy migration", "Docker Compose"],
+        },
+        {
           title: "Real-time dam & weir monitoring web",
           meta: "Soltech System · 2024 - 2026",
           body: "Built a responsive web app handling real-time data from 9 dams and 16 weirs, and analyzed the bottlenecked legacy server structure alongside it. Tracked down why the all-day operations screen kept growing heavier over time.",
@@ -639,13 +681,7 @@ export const content = {
           title: "Weather prediction model & cloud delivery",
           meta: "Samsung Display · Soltech System",
           body: "Packaged the weather-collection model as a REST API, pinned its runtime in a Docker image, and deployed it on Azure with separate user and developer environments.",
-          tags: ["Python", "TensorFlow", "TypeScript", "Docker", "Azure"],
-        },
-        {
-          title: "Groupware: JSP to React migration",
-          meta: "Soltech System",
-          body: "Moved a JSP legacy app to React and restructured it into components, adding Deferred skeleton loading so screens hold their layout while data loads.",
-          tags: ["React", "Legacy migration", "CLS", "Docker Compose"],
+          tags: ["TypeScript", "REST API", "Docker", "Azure"],
         },
         {
           title: "Personalized NFC card service",
