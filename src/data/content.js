@@ -32,13 +32,13 @@ export const content = {
     about: {
       title: "소개",
       lead: [
-        "사용자가 마주하는 화면을 만들고, 오래 가도록 구조를 다집니다.",
-        "제품을 함께 만들고 키우는 일을 좋아합니다.",
+        "레거시를 실제로 굴러가는 제품으로 옮기는",
+        "프론트엔드 개발자입니다.",
       ],
       body: [
-        "사용자를 중심에 두고 화면을 설계합니다. 코드 한 줄에도 의도가 드러나야 하고, 책임 범위가 분명한 구조가 오래 간다고 믿습니다.",
-        "기능이 동작하는 데서 멈추지 않습니다. 화면이 왜 느려지고 왜 무거워지는지를 끝까지 따라가, 개선이 수치로 확인될 때까지 다듬는 편입니다.",
-        "동료와 기술적인 고민을 나누고 발전적인 리뷰를 주고받는 과정을 즐깁니다. 개인의 성장이 곧 팀의 시너지로 이어지는 선순환 구조를 만드는 데 기여하고 싶습니다.",
+        "사내 60명이 매일 쓰는 그룹웨어를 JSP에서 React로 옮기고, 화면마다 제각각이던 데이터 호출을 React Query로 통일했습니다.",
+        "초 단위로 갱신되는 댐·보 관제 화면의 메모리 누수를 해결했습니다. 재현 환경에서 retained heap이 8.6MB에서 0.56MB로 줄었습니다.",
+        "자사몰 구매 데이터가 누락되는 원인을 찾아 추적 태그를 재개발했고, 수정 대상 주문의 98.1%가 기록되는 것을 확인했습니다.",
       ],
     },
     career: {
@@ -405,13 +405,13 @@ export const content = {
     about: {
       title: "About",
       lead: [
-        "I build the screens people meet, and shape them to last.",
-        "I like making products and growing them with a team.",
+        "A frontend developer who turns legacy code",
+        "into products that actually run.",
       ],
       body: [
-        "I design screens with the user at the center. Intent should be visible in every line, and structure with clear ownership boundaries is what lasts.",
-        'I do not stop at "it works." I follow a slow or heavy screen down to its cause, and keep refining until the improvement shows up in the numbers.',
-        "I enjoy sharing technical questions and constructive reviews with the people I work with, and I want to help build the loop where individual growth turns into momentum for the whole team.",
+        "I moved a groupware used daily by 60 colleagues from JSP to React, and unified its scattered data fetching on React Query.",
+        "I fixed a memory leak in a dam and weir monitoring view that refreshes every few seconds. In a reproduction harness, retained heap fell from 8.6MB to 0.56MB.",
+        "I traced why a storefront was losing purchase data, rebuilt the tracking tag, and confirmed that 98.1% of the targeted orders were recorded.",
       ],
     },
     career: {
