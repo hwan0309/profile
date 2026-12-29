@@ -36,8 +36,8 @@ export const content = {
         "프론트엔드 개발자입니다.",
       ],
       body: [
-        "사내 60명이 매일 쓰는 그룹웨어를 JSP에서 React로 옮기고, 화면마다 제각각이던 데이터 호출을 React Query로 통일했습니다.",
-        "초 단위로 갱신되는 댐·보 관제 화면의 메모리 누수를 해결했습니다. 재현 환경에서 retained heap이 8.6MB에서 0.56MB로 줄었습니다.",
+        "매일 쓰는 사내 그룹웨어를 JSP에서 React로 옮기고, 화면마다 제각각이던 데이터 호출을 React Query로 통일했습니다.",
+        "초 단위로 갱신되는 댐·보 관제 화면의 메모리 누수를 해결했습니다. 재현 환경에서 retained heap이 8.6MB에서 0.56MB로 줄었습니다. 개인 프로젝트에서는 Lighthouse로 직접 계측해 LCP를 6.0초에서 3.5초로 단축했습니다.",
         "자사몰 구매 데이터가 누락되는 원인을 찾아 추적 태그를 재개발했고, 수정 대상 주문의 98.1%가 기록되는 것을 확인했습니다.",
       ],
     },
@@ -47,9 +47,6 @@ export const content = {
       toggleOpen: "주요 업무 내용 보기",
       toggleClose: "접기",
       storyLabels: { problem: "문제", approach: "해결", result: "결과" },
-      // details[].stories 는 "무엇을 했는가"를 문제-해결-결과로 풀어 쓰는 자리입니다.
-      // 없으면 points(요약 불릿)만 표시되므로, 이야기가 생길 때마다 아래 형태로 덧붙이세요.
-      //   stories: [{ title, problem, approach, result }]
       items: [
         {
           id: "freelance-analytics",
@@ -91,7 +88,7 @@ export const content = {
             {
               title: "사내 그룹웨어 JSP → React 마이그레이션",
               points: [
-                "약 60명이 매일 사용하는 사내 그룹웨어의 JSP 레거시 화면을 React 컴포넌트 단위로 재구성하고 UI/UX를 다시 설계",
+                "매일 사용하는 사내 그룹웨어의 JSP 레거시 화면을 React 컴포넌트 단위로 재구성하고 UI/UX를 다시 설계",
                 "서버 데이터 호출을 React Query로 통일해 캐시와 재요청 조건을 쿼리 정의에서 관리",
                 "Deferred 스켈레톤 로딩을 공통 컴포넌트로 분리해 여러 화면에 동일하게 적용",
                 "기존 레거시 CSS를 정리하고 반응형 디자인 적용, 데이터 시각화 고도화",
@@ -101,14 +98,15 @@ export const content = {
                 {
                   title: "JSP 레거시를 React로 마이그레이션",
                   problem:
-                    "그룹웨어가 JSP로 개발되어 있어, 화면을 손볼 때마다 손이 많이 가고 사용성을 개선하기 어려운 상태였습니다. 약 60명이 매일 쓰는 사내 도구라 손대기 어려운 채로 쌓여 있었습니다.",
+                    "그룹웨어가 JSP로 개발되어 있어, 화면을 손볼 때마다 손이 많이 가고 사용성을 개선하기 어려운 상태였습니다. 매일 쓰는 사내 도구라 손대기 어려운 채로 쌓여 있었습니다.",
                   approach:
                     "React로 마이그레이션하면서 화면을 컴포넌트 단위로 다시 나누고, UI/UX를 리디자인했습니다. 얽혀 있던 레거시 CSS도 함께 정리하며 반응형 디자인을 적용했습니다.",
                   result:
                     "화면 단위로 묶여 있던 코드를 재사용 가능한 컴포넌트로 정리해, 이후 기능 추가와 사용성 개선이 훨씬 수월해졌습니다.",
                 },
                 {
-                  title: "화면마다 제각각이던 서버 데이터 호출을 React Query로 통일",
+                  title:
+                    "화면마다 제각각이던 서버 데이터 호출을 React Query로 통일",
                   problem:
                     "화면마다 호출·로딩·에러 처리를 각자 방식대로 짜 두어, 같은 데이터를 쓰는 화면들이 따로 요청하고 로딩 상태도 화면 코드마다 다르게 관리되고 있었습니다.",
                   approach:
@@ -275,14 +273,19 @@ export const content = {
         {
           title: "사내 그룹웨어 JSP → React 마이그레이션",
           meta: "솔텍시스템 · 2024 - 2026",
-          body: "약 60명이 매일 쓰는 사내 그룹웨어의 JSP 레거시 화면을 React 컴포넌트 단위로 재구성했습니다. 화면마다 제각각이던 서버 데이터 호출을 React Query로 통일하고, Deferred 스켈레톤 로딩을 공통 컴포넌트로 분리해 데이터가 도착하기 전에도 화면 구조가 먼저 자리를 잡도록 했습니다.",
+          body: "매일 쓰는 사내 그룹웨어의 JSP 레거시 화면을 React 컴포넌트 단위로 재구성했습니다. 화면마다 제각각이던 서버 데이터 호출을 React Query로 통일하고, Deferred 스켈레톤 로딩을 공통 컴포넌트로 분리해 데이터가 도착하기 전에도 화면 구조가 먼저 자리를 잡도록 했습니다.",
           work: [
             "화면 단위로 묶여 있던 JSP 코드를 재사용 가능한 React 컴포넌트로 나누고 UI/UX를 다시 설계했습니다.",
             "호출·로딩·에러 처리를 쿼리 단위로 모아, 캐시와 재요청 조건을 화면 코드가 아니라 쿼리 정의에서 관리하도록 바꿨습니다. 같은 데이터를 쓰는 화면들이 캐시를 공유하게 됐습니다.",
             "Deferred 스켈레톤 로딩을 공통 컴포넌트로 분리해, 지난 기록을 모아 보여 주는 화면들에 같은 방식으로 적용했습니다.",
             "얽혀 있던 레거시 CSS를 정리하고 반응형 디자인을 적용했으며, Docker Compose로 WAS·DB·프록시 멀티 컨테이너 환경을 구성했습니다.",
           ],
-          tags: ["React", "React Query", "레거시 마이그레이션", "Docker Compose"],
+          tags: [
+            "React",
+            "React Query",
+            "레거시 마이그레이션",
+            "Docker Compose",
+          ],
         },
         {
           title: "실시간 댐·보 모니터링 웹",
@@ -409,8 +412,8 @@ export const content = {
         "into products that actually run.",
       ],
       body: [
-        "I moved a groupware used daily by 60 colleagues from JSP to React, and unified its scattered data fetching on React Query.",
-        "I fixed a memory leak in a dam and weir monitoring view that refreshes every few seconds. In a reproduction harness, retained heap fell from 8.6MB to 0.56MB.",
+        "I moved an internal groupware used every day from JSP to React, and unified its scattered data fetching on React Query.",
+        "I fixed a memory leak in a dam and weir monitoring view that refreshes every few seconds. In a reproduction harness, retained heap fell from 8.6MB to 0.56MB. On a personal project, I measured with Lighthouse and cut LCP from 6.0s to 3.5s.",
         "I traced why a storefront was losing purchase data, rebuilt the tracking tag, and confirmed that 98.1% of the targeted orders were recorded.",
       ],
     },
@@ -466,7 +469,7 @@ export const content = {
             {
               title: "Groupware: JSP to React migration",
               points: [
-                "Rebuilt the JSP legacy screens of an internal groupware used daily by ~60 people into React components, with a redesigned UI/UX",
+                "Rebuilt the JSP legacy screens of an internal groupware used every day into React components, with a redesigned UI/UX",
                 "Unified server data fetching on React Query, moving cache and refetch rules into query definitions",
                 "Extracted Deferred skeleton loading into a shared component reused across screens",
                 "Cleaned up legacy CSS, applied a responsive design, and improved the data visualizations",
@@ -476,7 +479,7 @@ export const content = {
                 {
                   title: "Migrating JSP legacy code to React",
                   problem:
-                    "The groupware was built on JSP, so every screen change took significant effort and usability was hard to improve \u2014 and about 60 people depended on it every day.",
+                    "The groupware was built on JSP, so every screen change took significant effort and usability was hard to improve \u2014 and people depended on it every day.",
                   approach:
                     "I migrated it to React, splitting screens back into components and redesigning the UI/UX. Tangled legacy CSS was cleaned up in the same pass, with a responsive layout applied.",
                   result:
@@ -651,7 +654,7 @@ export const content = {
         {
           title: "Groupware: JSP to React migration",
           meta: "Soltech System · 2024 - 2026",
-          body: "Rebuilt the JSP legacy screens of an internal groupware used daily by about 60 people into React components. I unified scattered server data fetching on React Query and extracted Deferred skeleton loading into a shared component, so the structure of a page is in place before its data arrives.",
+          body: "Rebuilt the JSP legacy screens of an internal groupware used every day into React components. I unified scattered server data fetching on React Query and extracted Deferred skeleton loading into a shared component, so the structure of a page is in place before its data arrives.",
           work: [
             "Split JSP code that had been locked into whole screens into reusable React components, with a redesigned UI/UX.",
             "Gathered fetching, loading and error handling per query, moving cache and refetch rules out of screen code and into query definitions. Screens using the same data now share a cache.",
