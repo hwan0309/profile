@@ -36,9 +36,9 @@ export const content = {
         "프론트엔드 개발자입니다.",
       ],
       body: [
-        "매일 쓰는 사내 그룹웨어를 JSP에서 React로 옮기고, 화면마다 제각각이던 데이터 호출을 React Query로 통일했습니다.",
-        "초 단위로 갱신되는 댐·보 관제 화면의 메모리 누수를 해결했습니다. 재현 환경에서 retained heap이 8.6MB에서 0.56MB로 줄었습니다. 개인 프로젝트에서는 Lighthouse로 직접 계측해 LCP를 6.0초에서 3.5초로 단축했습니다.",
-        "자사몰 구매 데이터가 누락되는 원인을 찾아 추적 태그를 재개발했고, 수정 대상 주문의 98.1%가 기록되는 것을 확인했습니다.",
+        "매일 쓰는 사내 그룹웨어를 JSP에서 React로 옮기고, React Native로 모바일 버전까지 개발했습니다. 화면마다 제각각이던 데이터 호출은 React Query로 통일했습니다.",
+        "만든 뒤에는 오래 켜 두었을 때를 봅니다. 초 단위로 갱신되는 수자원공사 댐·보 관제 화면에서 갱신마다 쌓이던 setInterval 누수를 정리했고, 같은 구조를 재현해 측정한 결과 retained heap이 8.6MB에서 0.56MB로 줄었습니다. 개인 프로젝트에서는 Lighthouse로 직접 계측해 Performance를 74에서 86으로, LCP를 6.0초에서 3.5초로 개선했습니다.",
+        "화면 바깥의 문제도 코드로 해결합니다. 패션 브랜드 자사몰에서 결제 완료 시점의 런타임 에러로 구매 데이터 58%가 유실되던 원인을 실주문 대조와 GTM 컨테이너 역분석으로 찾아, 추적 태그를 재개발했습니다. 수정 대상 주문 262건 중 257건(98.1%)이 기록되는 것을 확인했습니다.",
       ],
     },
     career: {
@@ -89,6 +89,7 @@ export const content = {
               title: "사내 그룹웨어 JSP → React 마이그레이션",
               points: [
                 "매일 사용하는 사내 그룹웨어의 JSP 레거시 화면을 React 컴포넌트 단위로 재구성하고 UI/UX를 다시 설계",
+                "React Native(Expo)로 모바일 버전을 개발하고, 모바일에서 화면이 잘리던 문제를 화면 너비에 따라 배치를 바꿔 해결",
                 "서버 데이터 호출을 React Query로 통일해 캐시와 재요청 조건을 쿼리 정의에서 관리",
                 "Deferred 스켈레톤 로딩을 공통 컴포넌트로 분리해 여러 화면에 동일하게 적용",
                 "기존 레거시 CSS를 정리하고 반응형 디자인 적용, 데이터 시각화 고도화",
@@ -130,7 +131,7 @@ export const content = {
               points: [
                 "9개 댐과 16개 보의 계측 데이터를 초 단위로 갱신하는 반응형 관제 웹 개발, 시계열 차트는 Apache ECharts로 구현",
                 "종일 켜 두는 관제 화면에서 setInterval 누수를 찾아 타이머 해제 구조를 정리",
-                "기존 서버 구조를 분석하여 성능 병목 구간 및 불안정 요소 식별",
+                "9개 댐·16개 보의 DB를 직접 조회해 느리던 구조를 EAI 연계로 데이터를 받아오도록 바꿔 성능과 안정성 개선",
                 "코드 리팩토링 및 모듈화로 유지보수 용이성 및 코드 가독성 향상",
               ],
               stories: [
@@ -412,9 +413,9 @@ export const content = {
         "into products that actually run.",
       ],
       body: [
-        "I moved an internal groupware used every day from JSP to React, and unified its scattered data fetching on React Query.",
-        "I fixed a memory leak in a dam and weir monitoring view that refreshes every few seconds. In a reproduction harness, retained heap fell from 8.6MB to 0.56MB. On a personal project, I measured with Lighthouse and cut LCP from 6.0s to 3.5s.",
-        "I traced why a storefront was losing purchase data, rebuilt the tracking tag, and confirmed that 98.1% of the targeted orders were recorded.",
+        "I moved an internal groupware used every day from JSP to React and built its mobile version with React Native. I also unified its scattered data fetching on React Query.",
+        "After shipping, I look at what happens when a screen stays open. I fixed a setInterval leak that grew with every refresh in a K-water dam and weir monitoring view; in a reproduction of the same structure, retained heap fell from 8.6MB to 0.56MB. On a personal project, I measured with Lighthouse and improved Performance from 74 to 86 and LCP from 6.0s to 3.5s.",
+        "I solve problems beyond the screen with code, too. A runtime error at checkout completion was losing 58% of a fashion storefront's purchase data; I found the cause by reconciling real orders and reverse-engineering the GTM container, then rebuilt the tracking tag. 257 of the 262 targeted orders (98.1%) were recorded.",
       ],
     },
     career: {
@@ -470,6 +471,7 @@ export const content = {
               title: "Groupware: JSP to React migration",
               points: [
                 "Rebuilt the JSP legacy screens of an internal groupware used every day into React components, with a redesigned UI/UX",
+                "Built the mobile version with React Native (Expo), and fixed layouts that were cut off on phones by switching the arrangement based on screen width",
                 "Unified server data fetching on React Query, moving cache and refetch rules into query definitions",
                 "Extracted Deferred skeleton loading into a shared component reused across screens",
                 "Cleaned up legacy CSS, applied a responsive design, and improved the data visualizations",
@@ -510,7 +512,7 @@ export const content = {
               points: [
                 "Built a responsive operations web app refreshing readings from 9 dams and 16 weirs every few seconds, with time-series charts in Apache ECharts",
                 "Found and fixed a setInterval leak on an operations screen left open all day",
-                "Analyzed the existing server architecture to identify performance bottlenecks and unstable components",
+                "Replaced slow direct database queries across 9 dams and 16 weirs with data received through EAI (enterprise application integration), improving performance and stability",
                 "Improved maintainability and readability through refactoring and modularization",
               ],
               stories: [

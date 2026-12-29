@@ -1593,6 +1593,20 @@ button {
     padding: 8pt 11pt;
   }
 
+  .story__title {
+    margin-top: 0;
+  }
+
+  /* 섹션 제목은 두 줄로 나누지 않고 한 줄로 이어 씁니다 */
+  .section__title > span {
+    display: inline;
+  }
+
+  .section__title > span:not(:last-child)::after {
+    content: " ";
+    white-space: pre;
+  }
+
   .section {
     padding: 8pt 0 5pt;
   }
