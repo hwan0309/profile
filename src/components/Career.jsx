@@ -44,7 +44,16 @@ function CareerItem({ item, labels, delay, defaultOpen }) {
 
                 {detail.stories?.map((story) => (
                   <article key={story.title} className="story">
-                    <h5 className="story__title">{story.title}</h5>
+                    <h5 className="story__title">
+                      {story.printTitle ? (
+                        <>
+                          <span className="screen-only">{story.title}</span>
+                          <span className="print-only">{story.printTitle}</span>
+                        </>
+                      ) : (
+                        story.title
+                      )}
+                    </h5>
                     {['problem', 'approach', 'result'].map((key) => (
                       <div key={key} className={`story__row story__row--${key}`}>
                         <span className="story__label">{labels.storyLabels[key]}</span>
@@ -75,7 +84,7 @@ export default function Career() {
             item={item}
             labels={career}
             delay={i * 90}
-            defaultOpen={i === 0}
+            defaultOpen={i === 0 || item.id === 'soltech'}
           />
         ))}
       </div>

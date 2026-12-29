@@ -70,6 +70,7 @@ export const content = {
               stories: [
                 {
                   title: "GA4 구매가 실매출보다 68% 적게 집계되는 문제",
+                  printTitle: "GA4 구매 이벤트의 58%가 누락되는 문제",
                   problem:
                     "약 40일간 GA4 구매 매출이 10.8억 원인 실매출의 32.5%(3.5억 원)만 집계돼, 광고 성과와 채널별 매출을 판단할 기준 데이터를 믿을 수 없는 상태였습니다. 결제 과정의 콘솔에는 리뷰 위젯 403 오류도 함께 보여 원인이 불분명했습니다.",
                   approach:
@@ -444,6 +445,7 @@ export const content = {
               stories: [
                 {
                   title: "GA4 reporting 68% less revenue than actual sales",
+                  printTitle: "58% of GA4 purchase events missing",
                   problem:
                     "Over roughly 40 days GA4 recorded only 32.5% of the store's actual Cafe24 revenue — 351M of 1.08B KRW — so the data behind ad performance and channel revenue decisions could not be trusted. A review-widget 403 error in the checkout console muddied the picture further.",
                   approach:

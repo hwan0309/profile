@@ -138,7 +138,8 @@ button {
   top: 0;
 }
 
-.print-link {
+.print-link,
+.print-only {
   display: none;
 }
 
@@ -1501,9 +1502,162 @@ button {
   }
 
   .footnote {
-    margin-top: 16pt;
-    padding-top: 8pt;
-    font-size: 8.5pt;
+    display: none;
+  }
+
+  /* printTitle 이 있는 사례는 인쇄물에서 제목을 바꿔 보여 줍니다 */
+  .screen-only {
+    display: none;
+  }
+
+  .print-only {
+    display: inline;
+  }
+
+  /* 제출용 분량 줄이기 — 화면에는 영향 없음 */
+
+  /* 제목 줄이 붙어 보이지 않게 실제 공백을 넣습니다 */
+  .hero__title > span:not(:last-child)::after {
+    content: " ";
+    white-space: pre;
+  }
+
+  /* 프로젝트: 경력과 겹치지 않는 첫 카드(개인 프로젝트)만 남깁니다.
+     projects.items 순서를 바꾸면 이 규칙도 확인해야 합니다. */
+  #projects .projects > :not(:first-child) {
+    display: none;
+  }
+
+  #projects .card {
+    break-inside: avoid;
+  }
+
+  /* 사례: 대표 사례만 남기고 나머지는 요약 목록으로 충분합니다.
+     career.items / details / stories 순서를 바꾸면 확인해야 합니다. */
+  #career-panel-soltech .detail:nth-of-type(1) .story:nth-of-type(1),
+  #career-panel-soltech .detail:nth-of-type(3) .story,
+  #career-panel-paradise .story,
+  #career-panel-gkl .story {
+    display: none;
+  }
+
+  /* 그리드는 쪽 나눔이 어색해 블록으로 흘립니다 */
+  .tl {
+    display: block;
+  }
+
+  .tl__period {
+    margin-bottom: 3pt;
+    break-after: avoid;
+  }
+
+  .detail__title {
+    break-after: avoid;
+  }
+
+  #education .tl {
+    break-inside: avoid;
+  }
+
+  /* 첫 사례가 1쪽에 들어가도록 여백을 줄입니다 */
+  .about {
+    gap: 5pt;
+  }
+
+  .about__p {
+    line-height: 1.6;
+  }
+
+  .section__title {
+    font-size: 12.5pt;
+  }
+
+  .detail__list {
+    gap: 3pt;
+    margin-top: 6pt;
+  }
+
+  .detail__list li {
+    line-height: 1.6;
+  }
+
+  .story__text {
+    line-height: 1.5;
+  }
+
+  .story__row {
+    padding: 3.5pt 0;
+  }
+
+  .story {
+    padding: 8pt 11pt;
+  }
+
+  .section {
+    padding: 8pt 0 5pt;
+  }
+
+  .section__head {
+    margin-bottom: 6pt;
+  }
+
+  /* 개인 프로젝트 카드와 학력 여백 (4쪽에 맞춤) */
+  #projects .proj__body {
+    margin-top: 6pt;
+    line-height: 1.55;
+  }
+
+  #projects .proj__title {
+    margin-top: 5pt;
+  }
+
+  #projects .metrics {
+    margin-top: 7pt;
+    padding: 7pt 10pt;
+  }
+
+  #projects .metrics__caption {
+    margin-top: 4pt;
+  }
+
+  #projects .proj__work,
+  #projects .tags,
+  #projects .proj__links {
+    margin-top: 7pt;
+  }
+
+  #education .tl {
+    padding: 5pt 0;
+  }
+
+  #education .tl__points {
+    margin-top: 4pt;
+  }
+
+  /* 연락처: 인사말 없이 카드만 */
+  #contact .section__head {
+    display: none;
+  }
+
+  #contact {
+    padding: 4pt 0 0;
+    border-top: 0;
+  }
+
+  #contact .contact__list {
+    margin-top: 0;
+  }
+
+  #contact .contact__card {
+    padding: 4pt 10pt;
+  }
+
+  #contact .contact__value {
+    margin-top: 0;
+  }
+
+  #education {
+    padding-bottom: 0;
   }
 }
 
